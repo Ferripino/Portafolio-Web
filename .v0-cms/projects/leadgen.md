@@ -1,6 +1,6 @@
 ---
 title: LeadGen
-description: SaaS B2B para automatizar la prospección de clientes potenciales.
+description: Plataforma SaaS para descubrir negocios locales con presencia web limitada, organizar prospectos y gestionar la prospección desde un solo lugar.
 technologies:
   - Next.js
   - React

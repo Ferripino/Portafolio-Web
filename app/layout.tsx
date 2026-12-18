@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     url: '/',
     title: pageTitle,
     description: pageDescription,
-    images: [{ url: '/images/leadgen-showcase.png', width: 1280, height: 628, alt: 'LeadGen, proyecto destacado de Fabián Pelegrín' }],
+    images: [{ url: '/images/photo-ai-academy.webp', alt: 'Portfolio de Fabián Pelegrín' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: pageTitle,
     description: pageDescription,
-    images: ['/images/leadgen-showcase.png'],
+    images: ['/images/photo-ai-academy.webp'],
   },
   robots: { index: true, follow: true },
   icons: { icon: '/favicon.svg' },
@@ -40,12 +40,12 @@ const personSchema = {
   name: 'Fabián Pelegrín',
   jobTitle: 'Desarrollador Full Stack',
   url: siteUrl,
-  sameAs: ['https://github.com/Ferripino', 'https://wa.me/+5356253084', 'https://t.me/ElFerri09'],
-  knowsAbout: ['Next.js', 'TypeScript', 'React', 'TailwindCSS', 'Git', 'GitHub'],
+  sameAs: ['https://wa.me/+5356253084'],
+  knowsAbout: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
 }
 
 export const viewport: Viewport = {
-  themeColor: '#090b0a',
+  themeColor: '#0a0e1a',
   colorScheme: 'dark',
 }
 
