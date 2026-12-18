@@ -10,7 +10,7 @@ export function Contact() {
             Contacto
           </p>
           <h2 className="mt-3 max-w-2xl font-serif text-4xl font-semibold leading-tight tracking-[-0.045em] text-foreground text-balance sm:text-6xl">
-            ¿Tienes una idea? <span className="gradient-text">Hagámosla real.</span>
+            ¿Tienes una idea? <span className="text-cyan">Hagámosla real.</span>
           </h2>
           <p className="mt-5 max-w-lg text-base leading-7 text-muted">
             Cuéntame qué tienes en mente y conversemos sobre cómo llevarlo a la web.
@@ -34,7 +34,7 @@ export function Contact() {
             href="https://wa.me/+5356253084"
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/15 px-4 text-sm font-medium text-foreground transition duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:text-cyan"
+            className="button-secondary mt-5"
           >
             <FaWhatsapp aria-hidden="true" className="text-cyan transition-transform group-hover:scale-110" />
             Escribirme por WhatsApp

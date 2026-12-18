@@ -1,10 +1,12 @@
 ---
 title: Latinomost
-description: Plataforma digital con una experiencia clara, moderna y enfocada en la comunidad.
+description: 'Portal inmobiliario diseñado para Latinomost: permite mostrar propiedades disponibles para venta o alquiler, con un diseño claro, profesional y optimizado para usuarios que buscan comprar o rentar inmuebles.'
 technologies:
-  - React
+  - HTML
   - CSS
+  - Tailwind CSS
   - JavaScript
+href: https://latinomost.com
 image: /images/latinomost.webp
 featured: false
 order: 4

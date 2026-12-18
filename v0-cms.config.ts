@@ -12,7 +12,7 @@ export default defineConfig({
         description: z.string().min(1),
         technologies: z.array(z.string()).default([]),
         highlights: z.array(z.string()).default([]),
-        href: fields.url().optional(),
+        href: fields.url(),
         image: fields.image(),
         featured: z.boolean().default(false),
         order: z.number().int().nonnegative(),

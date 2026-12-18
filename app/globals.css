@@ -53,27 +53,56 @@ body {
   background-image:
     linear-gradient(rgb(var(--cyan) / 4%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(var(--cyan) / 4%) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.grid-bg::after {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgb(var(--cyan) / 16%) 1px, transparent 1px);
-  background-size: 48px 48px;
-  content: '';
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
-  pointer-events: none;
+  background-size: 52px 52px;
 }
 
 .glass {
-  border: 1px solid rgb(var(--foreground) / 11%);
-  background: rgb(var(--foreground) / 4%);
-  backdrop-filter: blur(16px);
+  border: 1px solid rgb(var(--foreground) / 10%);
+  background: rgb(var(--foreground) / 3%);
 }
 
-.neon-border {
-  box-shadow: 0 0 0 1px rgb(var(--cyan) / 12%), 0 12px 36px rgb(var(--background) / 22%);
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.375rem;
+  padding-inline: 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.button-primary {
+  border: 1px solid rgb(var(--cyan));
+  background: rgb(var(--cyan));
+  color: rgb(var(--background));
+}
+
+.button-primary:hover {
+  border-color: rgb(var(--cyan) / 82%);
+  background: rgb(var(--cyan) / 82%);
+}
+
+.button-secondary {
+  border: 1px solid rgb(var(--foreground) / 18%);
+  background: transparent;
+  color: rgb(var(--foreground));
+}
+
+.button-secondary:hover {
+  border-color: rgb(var(--cyan) / 65%);
+  color: rgb(var(--cyan));
+}
+
+.button-primary svg,
+.button-secondary svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
 }
 
 .gradient-text {

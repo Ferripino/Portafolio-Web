@@ -55,7 +55,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-cyan px-5 text-sm font-semibold text-background transition duration-300 hover:-translate-y-0.5 hover:bg-foreground md:ml-1 md:mt-0"
+            className="button-primary mt-2 md:ml-1 md:mt-0"
           >
             Hablemos <FiArrowUpRight aria-hidden="true" />
           </a>

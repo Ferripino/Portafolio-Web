@@ -4,7 +4,7 @@ export type Project = {
   description: string
   technologies: string[]
   highlights: string[]
-  href?: string
+  href: string
   image: string
   featured: boolean
   order: number
