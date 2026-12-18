@@ -4,10 +4,31 @@ module.exports = {
   content: ['./app/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      colors: { background: '#0a0e1a', surface: '#0d1117', cyan: '#00d4ff', blue: '#2563eb', purple: '#7c3aed', text: '#e2e8f0' },
-      fontFamily: { sans: ['var(--font-inter)', 'sans-serif'], display: ['var(--font-poppins)', 'sans-serif'] },
-      keyframes: { glow: { '0%, 100%': { boxShadow: '0 0 12px rgba(0,212,255,.12)' }, '50%': { boxShadow: '0 0 28px rgba(0,212,255,.28)' } }, typewriter: { from: { width: '0' }, to: { width: '100%' } } },
-      animation: { glow: 'glow 3s ease-in-out infinite', typewriter: 'typewriter 2.8s steps(24) both' },
+      colors: {
+        background: 'rgb(var(--background) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'sans-serif'],
+        serif: ['var(--font-poppins)', 'sans-serif'],
+        mono: ['var(--font-inter)', 'sans-serif'],
+      },
+      boxShadow: {
+        card: '0 18px 56px rgb(var(--background) / 18%)',
+        accent: '0 0 0 1px rgb(var(--accent) / 15%), 0 16px 54px rgb(var(--accent) / 8%)',
+      },
+      keyframes: {
+        enter: {
+          from: { opacity: '0', transform: 'translateY(18px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        enter: 'enter .7s cubic-bezier(.2,.75,.2,1) both',
+      },
     },
   },
   plugins: [],

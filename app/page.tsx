@@ -4,6 +4,21 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
-import { projects } from './data/projects'
+import { getProjects } from './data/cms'
 
-export default function Home() { return <><Header /><main><Hero /><Projects projects={projects} /><Skills /><Contact /></main><Footer /></> }
+export default async function Home() {
+  const projects = await getProjects()
+
+  return (
+    <>
+      <Header />
+      <main id="main-content" className="overflow-hidden">
+        <Hero />
+        <Projects projects={projects} />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
+}

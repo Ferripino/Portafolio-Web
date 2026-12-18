@@ -1,15 +1,32 @@
 import { SiNextdotjs, SiTypescript, SiReact, SiTailwindcss, SiGit, SiGithub } from 'react-icons/si'
 import type { IconType } from 'react-icons'
 
-const skills: { name: string; Icon: IconType; className: string; iconClass: string }[] = [
-  { name: 'Next.js', Icon: SiNextdotjs, className: 'border-white/20 bg-black/30 hover:border-white/50', iconClass: 'text-white' },
-  { name: 'TypeScript', Icon: SiTypescript, className: 'border-[#3178c6]/50 bg-[#3178c6]/10 hover:border-[#3178c6]', iconClass: 'text-[#5b9bd5]' },
-  { name: 'React', Icon: SiReact, className: 'border-[#61dafb]/40 bg-[#61dafb]/10 hover:border-[#61dafb]', iconClass: 'text-[#61dafb]' },
-  { name: 'Tailwind CSS', Icon: SiTailwindcss, className: 'border-cyan/40 bg-cyan/10 hover:border-cyan', iconClass: 'text-cyan' },
-  { name: 'Git', Icon: SiGit, className: 'border-[#f05032]/40 bg-[#f05032]/10 hover:border-[#f05032]', iconClass: 'text-[#f05032]' },
-  { name: 'GitHub', Icon: SiGithub, className: 'border-white/20 bg-white/5 hover:border-white/50', iconClass: 'text-white' },
+const skills: { name: string; Icon: IconType }[] = [
+  { name: 'Next.js', Icon: SiNextdotjs },
+  { name: 'TypeScript', Icon: SiTypescript },
+  { name: 'React', Icon: SiReact },
+  { name: 'Tailwind CSS', Icon: SiTailwindcss },
+  { name: 'Git', Icon: SiGit },
+  { name: 'GitHub', Icon: SiGithub },
 ]
 
 export function Skills() {
-  return <section id="habilidades" className="border-t border-white/10 px-5 py-24 lg:px-8"><div className="mx-auto max-w-6xl"><p className="font-mono text-sm uppercase tracking-[.25em] text-cyan">Stack principal</p><h2 className="mt-3 font-display text-3xl font-semibold text-white sm:text-5xl">Herramientas para <span className="gradient-text">crear mejor.</span></h2><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{skills.map(({ name, Icon, className, iconClass }, index) => <div key={name} className={`glass neon-border animate-rise rounded-2xl p-7 transition duration-500 hover:-translate-y-3 hover:shadow-[0_0_32px_rgba(0,212,255,.15)] ${className}`} style={{ animationDelay: `${index * 80}ms` }}><Icon className={`mb-7 text-5xl ${iconClass}`} aria-hidden="true" /><h3 className="font-display text-lg font-semibold text-white">{name}</h3></div>)}</div></div></section>
+  return (
+    <section id="habilidades" className="section-rule py-20 sm:py-28">
+      <div className="page-shell">
+        <div className="max-w-2xl">
+          <p className="eyebrow">Tecnologías</p>
+          <h2 className="mt-4 font-serif text-4xl font-medium tracking-[-.04em] text-foreground text-balance sm:text-6xl">Herramientas que uso <span className="text-gradient">para construir.</span></h2>
+        </div>
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-3 lg:grid-cols-6">
+          {skills.map(({ name, Icon }, index) => (
+            <li key={name} className="animate-enter card-surface group flex min-h-36 flex-col justify-between rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-accent sm:min-h-40 sm:p-5" style={{ animationDelay: `${index * 70}ms` }}>
+              <Icon aria-hidden="true" className="text-3xl text-accent transition-transform duration-300 group-hover:scale-110 sm:text-4xl" />
+              <span className="mt-8 text-sm font-medium text-foreground">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
 }

@@ -1,6 +1,38 @@
 import { FiArrowUpRight, FiMail } from 'react-icons/fi'
-import { FaWhatsapp } from 'react-icons/fa'
+import { FaGithub, FaTelegramPlane, FaWhatsapp } from 'react-icons/fa'
+
+const contactLinks = [
+  { label: 'WhatsApp', href: 'https://wa.me/+5356253084', Icon: FaWhatsapp },
+  { label: 'GitHub', href: 'https://github.com/Ferripino', Icon: FaGithub },
+  { label: 'Telegram', href: 'https://t.me/ElFerri09', Icon: FaTelegramPlane },
+]
 
 export function Contact() {
-  return <section id="contacto" className="border-t border-white/10 px-5 py-24 lg:px-8"><div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_auto]"><div><p className="font-mono text-sm uppercase tracking-[.25em] text-cyan">Contacto</p><h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-tight text-white sm:text-6xl">¿Tienes una idea? <span className="gradient-text">Hagámosla real.</span></h2><p className="mt-6 max-w-lg text-base leading-7 text-slate-400">Estoy disponible para proyectos freelance, productos digitales y colaboraciones que merezcan hacerse bien.</p><a href="mailto:fpelegrincardoso@gmail.com" className="mt-8 inline-flex items-center gap-3 text-lg text-white transition hover:text-cyan"><FiMail className="text-cyan" /> fpelegrincardoso@gmail.com <FiArrowUpRight className="text-sm" /></a></div><div className="flex items-end gap-3 lg:pb-2"><a href="https://wa.me/+5356253084" target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp" className="glass rounded-full p-4 text-[#25D366] transition duration-300 hover:-translate-y-2 hover:shadow-[0_0_24px_rgba(37,211,102,.3)]"><FaWhatsapp size={22} /></a></div></div></section>
+  return (
+    <section id="contacto" className="section-rule py-20 sm:py-28">
+      <div className="page-shell grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+        <div>
+          <p className="eyebrow">Contacto</p>
+          <h2 className="mt-4 max-w-xl font-serif text-4xl font-medium leading-[1.05] tracking-[-.04em] text-foreground text-balance sm:text-6xl">Hablemos de lo que quieres <span className="text-gradient">construir.</span></h2>
+          <p className="mt-6 max-w-md text-base leading-7 text-muted">¿Tienes una idea, un producto o una colaboración en mente? Escríbeme y lo conversamos.</p>
+        </div>
+        <div className="card-surface rounded-3xl p-6 sm:p-9">
+          <a href="mailto:fpelegrincardoso@gmail.com" className="group flex items-center justify-between gap-4 border-b border-foreground/10 pb-6 text-sm sm:text-base">
+            <span className="flex items-center gap-3 text-muted"><FiMail className="text-accent" aria-hidden="true" /> Correo electrónico</span>
+            <span className="flex items-center gap-2 text-foreground transition group-hover:text-accent">fpelegrincardoso@gmail.com <FiArrowUpRight aria-hidden="true" /></span>
+          </a>
+          <p className="eyebrow mt-7">También puedes encontrarme en</p>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {contactLinks.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noreferrer" aria-label={`Abrir ${label} en una nueva pestaña`} className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/15 px-4 text-sm text-foreground transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/5 hover:text-accent">
+                  <Icon aria-hidden="true" className="text-base transition-transform group-hover:scale-110" /> {label} <FiArrowUpRight aria-hidden="true" className="text-xs" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
 }
