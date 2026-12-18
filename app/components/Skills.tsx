@@ -1,4 +1,4 @@
-import { SiNextdotjs, SiTypescript, SiReact, SiTailwindcss, SiGit, SiGithub } from 'react-icons/si'
+import { SiNextdotjs, SiTypescript, SiReact, SiTailwindcss, SiGit, SiGithub, SiPython, SiFastapi, SiSupabase } from 'react-icons/si'
 import type { IconType } from 'react-icons'
 
 const skills: { name: string; Icon: IconType; className: string; iconClass: string }[] = [
@@ -8,6 +8,9 @@ const skills: { name: string; Icon: IconType; className: string; iconClass: stri
   { name: 'Tailwind CSS', Icon: SiTailwindcss, className: 'border-cyan/40 bg-cyan/10 hover:border-cyan', iconClass: 'text-cyan' },
   { name: 'Git', Icon: SiGit, className: 'border-[#f05032]/40 bg-[#f05032]/10 hover:border-[#f05032]', iconClass: 'text-[#f05032]' },
   { name: 'GitHub', Icon: SiGithub, className: 'border-white/20 bg-white/5 hover:border-white/50', iconClass: 'text-white' },
+  { name: 'Python', Icon: SiPython, className: 'border-[#3776ab]/40 bg-[#3776ab]/10 hover:border-[#3776ab]', iconClass: 'text-[#3776ab]' },
+  { name: 'FastAPI', Icon: SiFastapi, className: 'border-[#009688]/40 bg-[#009688]/10 hover:border-[#009688]', iconClass: 'text-[#009688]' },
+  { name: 'Supabase', Icon: SiSupabase, className: 'border-[#3ecf8e]/40 bg-[#3ecf8e]/10 hover:border-[#3ecf8e]', iconClass: 'text-[#3ecf8e]' },
 ]
 
 export function Skills() {
