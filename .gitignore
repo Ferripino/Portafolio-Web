@@ -1,8 +1,13 @@
-/Proyecto 1/
-/Proyecto 2/
-/Proyecto 3/
-
-# Optional: common ignores
 node_modules/
+.next/
+out/
+build/
 .env
+.env.local
+.env.production.local
 .DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vercel
+*.tsbuildinfo
