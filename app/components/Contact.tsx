@@ -16,10 +16,10 @@ export function Contact() {
         <p className="mt-5 max-w-xl text-base leading-7 text-slate-400">
           Escríbeme por correo o WhatsApp y cuéntame qué necesitas.
         </p>
-        <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${email}`}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-white"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-white sm:w-auto"
           >
             <FiMail className="shrink-0" aria-hidden="true" />
             {email}
@@ -29,7 +29,7 @@ export function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-cyan/60 hover:text-cyan"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-cyan/60 hover:text-cyan sm:w-auto"
           >
             <FaWhatsapp className="shrink-0 text-[#25D366]" aria-hidden="true" />
             Escribir por WhatsApp

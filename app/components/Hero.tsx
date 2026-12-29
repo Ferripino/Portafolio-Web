@@ -1,24 +1,39 @@
-import { FiArrowDown, FiArrowDownRight, FiCornerLeftUp, FiDatabase, FiMonitor, FiServer } from 'react-icons/fi'
+import { FiArrowDown, FiArrowDownRight, FiCornerLeftUp, FiDatabase, FiLayers, FiMonitor, FiServer } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
+import { SiNextdotjs, SiReact, SiFastapi, SiPython, SiSupabase, SiPostgresql } from 'react-icons/si'
+import type { IconType } from 'react-icons'
 
-const layers = [
+type Tool = { name: string; Icon: IconType; color: string }
+
+type Layer = { name: string; purpose: string; Icon: IconType; tools: Tool[] }
+
+const layers: Layer[] = [
   {
     name: 'Interfaz',
-    purpose: 'La cara visible del producto.',
-    tools: 'Next.js · React',
+    purpose: 'Lo que se ve y se usa.',
     Icon: FiMonitor,
+    tools: [
+      { name: 'Next.js', Icon: SiNextdotjs, color: '#f8fafc' },
+      { name: 'React', Icon: SiReact, color: '#61dafb' },
+    ],
   },
   {
     name: 'API',
-    purpose: 'La lógica que conecta las partes.',
-    tools: 'FastAPI · Python',
+    purpose: 'La lógica del sistema.',
     Icon: FiServer,
+    tools: [
+      { name: 'FastAPI', Icon: SiFastapi, color: '#009688' },
+      { name: 'Python', Icon: SiPython, color: '#4b8bbe' },
+    ],
   },
   {
     name: 'Datos',
-    purpose: 'Donde vive la información.',
-    tools: 'Supabase · PostgreSQL',
+    purpose: 'Donde viven los datos.',
     Icon: FiDatabase,
+    tools: [
+      { name: 'Supabase', Icon: SiSupabase, color: '#3ecf8e' },
+      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#6d9be6' },
+    ],
   },
 ]
 
@@ -54,47 +69,55 @@ export function Hero() {
         </div>
 
         <aside aria-labelledby="hero-diagram-title" className="hero-visual relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-surface p-5 sm:p-6 lg:mt-10 lg:max-w-none">
-          <div className="border-b border-white/10 pb-4">
-            <p className="font-mono text-xs text-cyan">arquitectura</p>
-            <h2 id="hero-diagram-title" className="mt-2 font-display text-lg font-semibold leading-snug text-white">
+          <div className="border-b border-white/10 pb-3.5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-mono text-xs text-cyan">arquitectura</p>
+              <FiLayers className="text-sm text-cyan/70" aria-hidden="true" />
+            </div>
+            <h2 id="hero-diagram-title" className="mt-1.5 font-display text-lg font-semibold leading-snug text-white">
               De la interfaz a los datos
             </h2>
           </div>
 
-          <div className="relative mt-5 flex flex-col pr-5">
-            {layers.map(({ name, purpose, tools, Icon }, index) => (
+          <div className="relative mt-3.5 flex flex-col pr-4">
+            {layers.map(({ name, purpose, Icon, tools }, index) => (
               <div key={name}>
                 {index > 0 && (
-                  <div className="flex h-8 items-center gap-3" aria-hidden="true">
-                    <span className="flex h-full w-10 justify-center">
-                      <span className="h-full w-px bg-cyan/35" />
-                    </span>
-                    <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[.16em] text-slate-500">
-                      <FiArrowDown className="text-sm text-cyan/70" />
+                  <div className="relative h-9" aria-hidden="true">
+                    <span className="absolute left-[29px] top-0 h-[19px] w-px -translate-x-1/2 bg-cyan/30" />
+                    <FiArrowDown className="absolute left-[29px] top-[18px] -translate-x-1/2 text-sm text-cyan/70" />
+                    <span className="absolute left-[46px] top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-[.16em] text-slate-500">
                       {links[index - 1]}
                     </span>
                   </div>
                 )}
-                <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan/25 bg-cyan/[.06] text-cyan">
-                    <Icon className="text-lg" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 pt-0.5">
+                <div className="rounded-xl border border-white/10 bg-background/60 p-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan/25 bg-cyan/[.08] text-cyan">
+                      <Icon className="text-sm" aria-hidden="true" />
+                    </span>
                     <h3 className="font-display text-base font-semibold text-white">{name}</h3>
-                    <p className="mt-1 text-sm leading-5 text-slate-400">{purpose}</p>
-                    <p className="mt-1.5 font-mono text-[11px] text-cyan/80">{tools}</p>
                   </div>
+                  <p className="mt-2 text-sm leading-5 text-slate-400">{purpose}</p>
+                  <ul className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-slate-300">
+                    {tools.map(({ name: tool, Icon: ToolIcon, color }) => (
+                      <li key={tool} className="flex items-center gap-1.5">
+                        <ToolIcon className="text-xs" style={{ color }} aria-hidden="true" />
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}
 
-            <div className="pointer-events-none absolute bottom-0 right-0 top-5 w-5" aria-hidden="true">
+            <div className="pointer-events-none absolute bottom-3 right-0 top-[29px] w-4" aria-hidden="true">
               <FiCornerLeftUp className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 text-base text-slate-500" />
               <span className="absolute bottom-0 left-1/2 top-0 -translate-x-1/2 border-l border-dashed border-white/20" />
             </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-5 border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-[.16em] text-slate-500">
+          <div className="mt-3.5 flex items-center gap-5 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[.16em] text-slate-500">
             <span className="flex items-center gap-1.5">
               <FiArrowDown className="text-sm text-cyan/70" aria-hidden="true" />
               petición
