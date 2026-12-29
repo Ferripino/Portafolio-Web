@@ -1,2 +1,11 @@
 import type { MetadataRoute } from 'next'
-export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: '*', allow: '/' }, sitemap: 'https://portafolio-web-ferripinos-projects.vercel.app/sitemap.xml' } }
+
+const siteUrl = 'https://fabian-dev-henna.vercel.app'
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: '*', allow: '/' },
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
+  }
+}

@@ -1,18 +1,37 @@
-import { SiNextdotjs, SiTypescript, SiReact, SiTailwindcss, SiGit, SiGithub, SiPython, SiFastapi, SiSupabase } from 'react-icons/si'
+import { SiNextdotjs, SiReact, SiTypescript, SiTailwindcss, SiGit, SiGithub, SiPython, SiFastapi, SiSupabase } from 'react-icons/si'
 import type { IconType } from 'react-icons'
+import { SectionLabel } from './SectionLabel'
 
-const skills: { name: string; Icon: IconType; className: string; iconClass: string }[] = [
-  { name: 'Next.js', Icon: SiNextdotjs, className: 'border-white/20 bg-black/30 hover:border-white/50', iconClass: 'text-white' },
-  { name: 'TypeScript', Icon: SiTypescript, className: 'border-[#3178c6]/50 bg-[#3178c6]/10 hover:border-[#3178c6]', iconClass: 'text-[#5b9bd5]' },
-  { name: 'React', Icon: SiReact, className: 'border-[#61dafb]/40 bg-[#61dafb]/10 hover:border-[#61dafb]', iconClass: 'text-[#61dafb]' },
-  { name: 'Tailwind CSS', Icon: SiTailwindcss, className: 'border-cyan/40 bg-cyan/10 hover:border-cyan', iconClass: 'text-cyan' },
-  { name: 'Git', Icon: SiGit, className: 'border-[#f05032]/40 bg-[#f05032]/10 hover:border-[#f05032]', iconClass: 'text-[#f05032]' },
-  { name: 'GitHub', Icon: SiGithub, className: 'border-white/20 bg-white/5 hover:border-white/50', iconClass: 'text-white' },
-  { name: 'Python', Icon: SiPython, className: 'border-[#3776ab]/40 bg-[#3776ab]/10 hover:border-[#3776ab]', iconClass: 'text-[#3776ab]' },
-  { name: 'FastAPI', Icon: SiFastapi, className: 'border-[#009688]/40 bg-[#009688]/10 hover:border-[#009688]', iconClass: 'text-[#009688]' },
-  { name: 'Supabase', Icon: SiSupabase, className: 'border-[#3ecf8e]/40 bg-[#3ecf8e]/10 hover:border-[#3ecf8e]', iconClass: 'text-[#3ecf8e]' },
+const skills: { name: string; Icon: IconType; color: string }[] = [
+  { name: 'Next.js', Icon: SiNextdotjs, color: '#f8fafc' },
+  { name: 'React', Icon: SiReact, color: '#61dafb' },
+  { name: 'TypeScript', Icon: SiTypescript, color: '#5b9bd5' },
+  { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#38bdf8' },
+  { name: 'Git', Icon: SiGit, color: '#f05032' },
+  { name: 'GitHub', Icon: SiGithub, color: '#e6edf3' },
+  { name: 'Python', Icon: SiPython, color: '#4b8bbe' },
+  { name: 'FastAPI', Icon: SiFastapi, color: '#009688' },
+  { name: 'Supabase', Icon: SiSupabase, color: '#3ecf8e' },
 ]
 
 export function Skills() {
-  return <section id="habilidades" className="border-t border-white/10 px-5 py-24 lg:px-8"><div className="mx-auto max-w-6xl"><p className="font-mono text-sm uppercase tracking-[.25em] text-cyan">Stack principal</p><h2 className="mt-3 font-display text-3xl font-semibold text-white sm:text-5xl">Herramientas para <span className="gradient-text">crear mejor.</span></h2><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{skills.map(({ name, Icon, className, iconClass }, index) => <div key={name} className={`glass neon-border animate-rise rounded-2xl p-7 transition duration-500 hover:-translate-y-3 hover:shadow-[0_0_32px_rgba(0,212,255,.15)] ${className}`} style={{ animationDelay: `${index * 80}ms` }}><Icon className={`mb-7 text-5xl ${iconClass}`} aria-hidden="true" /><h3 className="font-display text-lg font-semibold text-white">{name}</h3></div>)}</div></div></section>
+  return (
+    <section id="habilidades" className="border-t border-white/10 px-5 py-24 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <SectionLabel>Habilidades</SectionLabel>
+        <h2 className="mt-3 text-balance font-display text-3xl font-semibold text-white sm:text-4xl">Las tecnologías con las que trabajo</h2>
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4 lg:gap-5">
+          {skills.map(({ name, Icon, color }) => (
+            <li key={name} className="group flex min-h-[136px] flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-surface p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan/40 sm:min-h-[176px] sm:gap-8 sm:p-6">
+              <div className="flex items-start justify-between">
+                <Icon className="text-3xl transition-transform duration-300 group-hover:-translate-y-0.5 sm:text-5xl" style={{ color }} aria-hidden="true" />
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan/40 transition-colors duration-300 group-hover:bg-cyan" aria-hidden="true" />
+              </div>
+              <h3 className="font-display text-base font-semibold text-white sm:text-lg">{name}</h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
 }
